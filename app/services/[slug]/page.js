@@ -1,0 +1,7 @@
+import {notFound} from 'next/navigation';
+import {services} from '@/lib/content';
+import {PageHero,Photo,Checklist,Steps,CTA,ServiceCard} from '@/components/Sections';
+import {QuoteButton} from '@/components/Shell';
+export function generateStaticParams(){return services.map(s=>({slug:s.slug}))}
+export async function generateMetadata({params}){const {slug}=await params;const s=services.find(x=>x.slug===slug);return s?{title:s.title,description:s.intro}:{}}
+export default async function ServiceDetail({params}){const {slug}=await params;const s=services.find(x=>x.slug===slug);if(!s)notFound();return <><PageHero eyebrow="OUR SERVICES" title={s.title} description={s.intro} image={s.image} crumbs={[{label:'Services',href:'/services'},{label:s.title}]}/><section className="container inner-section split-section"><Photo className="feature-image" image={s.image} alt={s.title}/><div><span className="eyebrow">SERVICE OVERVIEW</span><h2>{s.title}, Built Around You</h2><p>{s.detail}</p><Checklist items={s.features}/><QuoteButton service={s.title}>Enquire About This Service</QuoteButton></div></section><section className="process-strip"><div className="container inner-section"><span className="eyebrow">OUR PROCESS</span><h2>How We Work</h2><Steps steps={s.phases}/></div></section><section className="container inner-section"><span className="eyebrow">EXPLORE MORE</span><h2>Related Services</h2><div className="service-grid related-services">{services.filter(x=>x.slug!==slug).map(x=><ServiceCard service={x} full key={x.slug}/>)}</div></section><CTA/></>}

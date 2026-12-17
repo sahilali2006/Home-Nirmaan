@@ -1,0 +1,72 @@
+.desk{min-height:100dvh;background:#f4f6f3;color:#152f25;font:15px/1.5 Arial,sans-serif}
+body:has(.desk){padding:0}
+.desk header,.desk header div,.desk a,.desk button,.deskRow,.deskActions,.desk nav,.deskFilters,.desk .publish{display:flex;align-items:center;gap:10px}
+.desk header,.deskRow{justify-content:space-between}
+.desk header{background:#062f22;color:white;padding:14px max(4%,calc((100% - 1180px)/2))}
+.desk header img{width:148px}
+.desk header button{border:1px solid #ffffff55}
+.deskBody{width:min(92%,1180px);margin:auto;padding:28px 0 80px}
+.desk h1,.desk h2{font-family:Georgia,serif;font-weight:500;overflow-wrap:anywhere}
+.desk h1{font-size:clamp(28px,4vw,42px)}
+.desk h2{font-size:24px}
+.desk svg{width:17px;height:17px;flex:none}
+.desk p,.desk small,.desk time{color:#506459;overflow-wrap:anywhere}
+.desk small,.desk time{font-size:12px}
+.desk nav{border-bottom:1px solid #cbd8d0;margin-bottom:26px;padding-bottom:12px}
+.desk button,.deskActions a{padding:10px 16px;justify-content:center;background:#0a4b36;color:white;border-radius:9px;font-size:14px;font-weight:600;min-height:42px}
+.desk button:hover,.deskActions a:hover{background:#176e50;color:white}
+.desk button:disabled{opacity:.55}
+.desk .quiet,.desk nav button[aria-pressed=false],.deskActions a{background:#e1ebe3;color:#104c38}
+.deskGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:20px 0;align-items:start}
+.deskCard{padding:22px;background:white;border-radius:16px;border:1px solid #d9e3dc;box-shadow:0 4px 16px #16342308;min-width:0}
+.deskCard,.deskCard form,.desk label{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.deskCard img{width:100%;height:185px;border-radius:10px;object-fit:cover}
+.deskCard>a{color:#116844;font-weight:700}
+.desk label{font-size:13px;gap:5px;font-weight:600}
+.desk input,.desk select,.desk textarea{width:100%;min-width:0;background:#fff;color:#12281e;border:1px solid #cddad1;border-radius:8px;padding:11px;font:normal 15px Arial}
+.desk input[type=checkbox]{width:20px;height:20px;accent-color:#105638}
+.desk textarea{resize:vertical}
+.desk .login,.desk .editor{max-width:680px;margin:24px auto;padding:clamp(18px,4vw,36px);gap:20px}
+.desk .login{max-width:410px;margin-top:9vh;border-top:4px solid #c19b43}
+.deskFields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.deskFilters{margin:20px 0 12px}
+.deskFilters select{max-width:190px}
+.deskFilters input{max-width:440px}
+.deskActions{flex-wrap:wrap}
+.deskActions a{font-size:13px;padding:10px;gap:5px}
+.desk .customerMessage{background:#f6f7f4;border-left:3px solid #d1ad54;padding:12px;white-space:pre-line}
+.desk .badge{background:#edf1ef;border-radius:25px;padding:5px 12px;font-size:12px;font-weight:700}
+.desk .fresh{background:#fff1c6;color:#6d4d00}
+.deskNote{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173a2e;color:white;padding:12px 18px;border-radius:10px;z-index:5;max-width:95%;width:max-content;pointer-events:none}
+@media(max-width:640px){
+ .desk header img{width:106px}
+ .desk header div,.desk header a,.desk nav{gap:4px;font-size:12px}
+ .desk nav button,.desk header button{padding:8px;font-size:13px}
+ .desk nav button{flex:1;flex-direction:column;gap:4px}
+ .deskCard{padding:15px}
+ .deskFields{grid-template-columns:1fr}
+ .deskFilters{flex-wrap:wrap}
+ .deskFilters input{flex:1}
+ .deskFilters select{max-width:100%}
+ .desk input,.desk textarea,.desk select{font-size:16px}
+}
+
+.desk .galleryEditor{min-width:0;margin:0;padding:14px;border:1px solid #cddad1;border-radius:12px}
+.galleryEditor legend{font-size:14px;font-weight:bold}
+.galleryEditor p{font-size:13px;margin:6px 0 12px}
+.galleryEditor [role=alert]{color:#a42323}
+.galleryTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px}
+.galleryTiles img{height:100px}
+.galleryTiles>div>div{display:flex;gap:4px;margin-top:5px}
+.galleryTiles button{flex:1;min-height:36px;padding:4px}
+.galleryTiles button:last-child{background:#fbecea;color:#9d2b20}
+
+.adminPassword>div{position:relative;margin-top:5px}
+.desk .adminPassword input{padding-right:49px;min-height:46px}
+.desk .adminPassword button{position:absolute;right:2px;top:2px;bottom:2px;width:42px;padding:0;background:transparent;color:#315d49}
+.desk .adminPassword button:hover{background:#edf4ef;color:#0a4b36}
+.desk .adminPassword svg{width:20px;height:20px}
+.adminPassword input::-ms-reveal{display:none}
+
+.desk .deleteProject{background:#fcece9;color:#a4271f;padding-inline:12px}
+.desk .deleteProject:hover{background:#a4271f;color:white}
