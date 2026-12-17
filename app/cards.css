@@ -1,0 +1,76 @@
+﻿.cardRail{min-width:0;--rail-gap:18px}
+.cardTrack{display:flex;position:relative;gap:var(--rail-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:7px 1px 12px}
+.cardTrack::-webkit-scrollbar{display:none}
+.cardTrack>*{flex:0 0 calc((100% - 2 * var(--rail-gap))/3);min-width:0;scroll-snap-align:start;border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.cardTrack>*:focus-visible{outline-offset:-3px}
+.cardTrack :is(.project-photo,.service-photo),.offerTile>img{width:100%;height:auto;aspect-ratio:1.78;object-fit:cover;flex:none}
+.cardTrack .service-card-body,.cardTrack .project-card-body,.offerCopy{width:100%;padding:20px;flex:1}
+.cardTrack .service-icon{position:static;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);flex:none}
+.cardTrack .service-icon svg{width:22px;height:22px}
+.cardTrack .service-card-body{gap:12px;align-items:center}
+.cardTrack :is(.service-card,.project-card) h3,.offerCopy strong{font-size:clamp(17px,1.38vw,22px);line-height:1.3;overflow-wrap:anywhere}
+.cardTrack .service-card p,.offerCopy>span,.cardTrack .project-card-body>span{display:block;font-size:14px;line-height:1.5;max-width:none;margin-top:5px}
+.cardTrack .project-card-body>span{display:flex}
+.cardTrack :is(.service-arrow,.project-arrow){opacity:1;width:18px;height:18px}
+.cardTrack .project-arrow{bottom:20px;right:18px}
+.railControls{display:flex;align-items:center;justify-content:center;gap:9px}
+.railControls>div{height:4px;flex:1;border-radius:10px;background:var(--line);overflow:hidden;margin-right:10px}
+.railControls span{display:block;height:100%;background:var(--gold);border-radius:10px;transition:transform .25s}
+.railControls button,.offerPaper button{display:grid;place-items:center;border-radius:50%;width:40px;height:40px;color:white;background:#0b4635;border:1px solid #ffffff45}
+.railControls button:disabled{background:var(--paper);color:var(--muted);border-color:var(--line);cursor:default}
+.railControls button:enabled:hover,.offerPaper button:hover{background:#936a19}
+.offerBand{padding:32px 0;background:var(--paper);border-block:1px solid var(--line)}
+.offerBand .section-heading{margin-inline:0}
+.startingRate{display:grid;flex:none;border-left:2px solid var(--gold);padding-left:16px;color:var(--gold-strong)}
+.startingRate strong{font:700 30px var(--serif)}
+.startingRate span{font:600 14px var(--sans)}
+.offerTile{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);padding:0;transition:transform .2s}
+[data-theme=dark] .offerTile{background:#102019}
+.offerTile:hover{transform:translateY(-4px)}
+.offerCopy{display:flex;flex-direction:column}
+.offerCopy>span{color:var(--muted);margin-bottom:14px}
+.offerCopy b{display:flex;align-items:center;gap:5px;margin-top:auto;color:var(--gold-strong);font-size:13px}
+body:has(.offerDialog[open]){overflow:hidden}
+.offerDialog{width:min(510px,94vw);padding:0;max-height:92dvh;margin:auto;border:0;background:#fffcf4;color:#382516;border-radius:20px;overscroll-behavior:contain}
+.offerDialog::backdrop{background:#001d16ba;backdrop-filter:blur(5px)}
+.offerPaper{border-top:5px solid #c69a45}
+.offerTop,.offerPaging,.offerBrand,.offerRate{display:flex;align-items:center;justify-content:center;gap:9px}
+.offerTop{padding:12px 18px;justify-content:space-between;position:sticky;top:0;background:#fffcf4;z-index:1}
+.offerBrand{font:bold 21px Georgia;color:#991914;text-align:center}
+.offerBrand svg{width:35px;height:35px}
+.offerBrand small{display:block;font:700 10px Arial;color:#352113;letter-spacing:.09em}
+.offerHero{width:100%;height:clamp(145px,24vh,235px);object-fit:cover}
+.offerText{padding:16px 22px 0;text-align:center}
+.offerText h2{font-size:28px}
+.offerRate{margin:10px auto;font:bold 26px Georgia;color:#8b2417}
+.offerRate span{font:600 14px Arial}
+.offerLine{display:grid;grid-template-columns:31% 1fr;gap:10px;padding:9px 0;border-top:1px solid #eadbbd;font-size:14px;text-align:left}
+.offerLine b{color:#805413}
+.offerText p{color:#402c18;font-weight:bold;margin-top:10px}
+.offerText small{display:block;margin:4px 0 12px;font-size:12px}
+.offerText a{display:block;padding:12px 4px;background:#0b4635;color:white;font-weight:bold;border-radius:12px;font-size:14px}
+.offerPaging{padding:12px 0;gap:20px;font-size:13px}
+.elevationRow{display:flex;gap:6px;margin-bottom:10px}
+.elevationRow figure{margin:0;flex:1;min-width:0;font-size:11px}
+.elevationRow img{width:100%;aspect-ratio:1.18;object-fit:cover;border-radius:7px}
+@media(max-width:1000px){.cardTrack>*{flex-basis:calc((100% - var(--rail-gap))/2)}}
+@media(max-width:680px){
+ .cardRail{--rail-gap:12px}
+ .cardTrack>*{flex-basis:85%;border-radius:13px}
+ .cardTrack :is(.project-photo,.service-photo),.offerTile>img{aspect-ratio:1.65}
+ .cardTrack .service-card-body,.cardTrack .project-card-body,.offerCopy{padding:14px}
+ .cardTrack .service-card-body{gap:9px}
+ .cardTrack .service-icon{width:32px;height:32px}
+ .cardTrack .service-icon svg{width:19px;height:19px}
+ .cardTrack .service-card p,.cardTrack .project-card-body>span,.offerCopy>span{font-size:13px}
+ .cardTrack .service-card h3,.cardTrack .project-card h3,html:lang(hi) .cardTrack .service-card h3{font-size:16px}
+ .railControls button{width:36px;height:36px}
+ .offerBand{padding:20px 0}
+ .offerBand .section-heading{flex-wrap:wrap}
+ .startingRate{padding:2px 10px;display:flex;align-items:center;gap:6px}
+ .startingRate strong{font-size:20px}
+ .offerText{padding:12px 14px 0}
+ .offerLine{font-size:13px;overflow-wrap:anywhere}
+ .services-section .section-heading{flex-wrap:wrap}
+}
+

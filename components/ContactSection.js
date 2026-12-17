@@ -1,4 +1,4 @@
-﻿import {ArrowUpRight} from 'lucide-react';
+import {ArrowUpRight} from 'lucide-react';
 import {brand} from '@/lib/content';
 import {Photo} from '@/components/Sections';
 import {EnquiryForm,Socials} from '@/components/Shell';
@@ -18,7 +18,7 @@ export default function ContactSection({home=false}){
           <Photo image="about" alt="" className="contact-photo"/>
           <span className="eyebrow">GET IN TOUCH</span>
           <h2>{home ? 'Contact Us' : 'Let’s Build Together'}</h2>
-          <p>Planning a home in Varanasi? Talk to us about your site, budget or design ideas.</p>
+          <p>Share your site location, approximate built-up area and number of floors for a construction estimate.</p>
           <div className="contact-list">
             {contacts.map(([icon,label,value,href]) => (
               <a key={icon} href={href}>

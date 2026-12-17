@@ -1,12 +1,13 @@
+import ConstructionOffers from '@/components/ConstructionOffers';
 import {catalog} from '@/lib/store';
-﻿import {
+import {
   Hero, TrustStrip, ServicesSection, AboutSection, ProjectSection, CTA,
-  SectionHeading, OutlineLink, PropertyExplorer, BlogGrid,
+  SectionHeading, OutlineLink, BlogGrid,
 } from '@/components/Sections';
 import ContactSection from '@/components/ContactSection';
 
 export default async function Home(){
- const {projects,properties}=await catalog();
+ const {projects}=await catalog();
 
   return (
     <>
@@ -16,18 +17,7 @@ export default async function Home(){
       <AboutSection/>
       <ProjectSection projects={projects}/>
 
-      <section className="home-section home-properties" id="properties">
-        <div className="container">
-          <SectionHeading
-            eyebrow="FIND YOUR SPACE"
-            title="Plots & Properties"
-            description="Explore plots, villas and apartments. Contact us for current availability and site visits."
-            right={<OutlineLink href="/properties">View Properties</OutlineLink>}
-          />
-          <PropertyExplorer properties={properties}/>
-          <p className="property-note">Images are illustrative.</p>
-        </div>
-      </section>
+      <ConstructionOffers/>
 
       <CTA/>
 

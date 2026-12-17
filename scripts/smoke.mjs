@@ -1,6 +1,6 @@
 import {spawn} from 'node:child_process';
 import process from 'node:process';
-const paths=['/','/about','/services','/services/house-construction','/services/interior-designing','/services/turnkey-projects','/services/plots-property','/projects','/projects/modern-villa','/projects/luxury-residence','/projects/residential-apartment','/projects/premium-interior','/projects/commercial-concept','/properties','/blog','/blog/plan-your-dream-home','/blog/interior-design-ideas','/blog/property-visit-checklist','/contact','/privacy-policy','/terms-and-conditions','/sitemap','/sitemap.xml','/robots.txt'];
+const paths=['/','/about','/services','/services/house-construction','/services/villa-construction','/services/apartment-construction','/services/commercial-construction','/projects','/projects/modern-villa','/projects/luxury-residence','/projects/residential-apartment','/projects/premium-interior','/projects/commercial-concept','/properties','/blog','/blog/plan-your-dream-home','/blog/construction-estimate','/blog/construction-progress','/contact','/privacy-policy','/terms-and-conditions','/sitemap','/sitemap.xml','/robots.txt'];
 const port=process.env.SMOKE_PORT||'3127';
 const root='http://127.0.0.1:'+port;
 const ps=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port',port],{stdio:'inherit'});

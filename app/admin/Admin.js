@@ -1,7 +1,7 @@
 'use client';
 import GalleryEditor from './GalleryEditor';
 import {useEffect,useState} from 'react';
-import {Trash2,Eye,EyeOff,Phone,MessageCircle,ArrowUpRight,LogOut,Plus,RefreshCw,Search,Inbox,Building2,MapPin} from 'lucide-react';
+import {Trash2,Eye,EyeOff,Phone,MessageCircle,ArrowUpRight,LogOut,Plus,RefreshCw,Search,Inbox,Building2} from 'lucide-react';
 import {categories,statuses} from '@/lib/adminOptions';
 
 function Lead({lead:l,save,busy}){
@@ -41,8 +41,7 @@ function Editor({item:i,save,busy,cancel}){
    <div className="deskFields">
     <label>Category<select name="category" defaultValue={i.category}>{categories[i.kind].map(s=><option key={s}>{s}</option>)}</select></label>
     <label>Location<input name="location" required maxLength={120} defaultValue={i.location||'Varanasi, Uttar Pradesh'}/></label>
-    {i.kind==='property'&&<><label>Price (optional)<input name="price" maxLength={60} placeholder="₹45 lakh" defaultValue={i.price}/></label>
-    <label>Area (optional)<input name="area" maxLength={60} placeholder="1,200 sq ft" defaultValue={i.area}/></label></>}
+
    </div>
    <label>Description<textarea required name="description" rows={4} maxLength={1600} defaultValue={i.description}/></label>
    {i.kind==='project'&&<label>Highlights (one per line)<textarea name="features" rows={3} maxLength={800} defaultValue={i.features?.join('\n')}/></label>}
@@ -138,10 +137,10 @@ export default function Admin(){
       <PasswordField/>
       <button disabled={busy}>{busy?'Signing in…':'Sign in'}</button>
     </form>:<>
-    <nav>{[['leads','Enquiries',Inbox],['project','Projects',Building2],['property','Properties',MapPin]].map(([key,title,Icon])=>
+    <nav>{[['leads','Enquiries',Inbox],['project','Projects',Building2]].map(([key,title,Icon])=>
       <button key={key} disabled={busy} aria-pressed={tab===key} onClick={()=>{if(key!==tab){setData(null);setTab(key);setEdit(null);setPage(0);setNote('')}}}><Icon/>{title}</button>)}</nav>
     {edit?<Editor item={edit} busy={busy} save={save} cancel={()=>setEdit(null)}/>:<>
-     <div className="deskRow"><h1>{leads?'Enquiries':tab==='project'?'Projects':'Properties'}</h1>
+     <div className="deskRow"><h1>{leads?'Enquiries':'Projects'}</h1>
       {leads?<button className="quiet" onClick={()=>{setNote('');reload(v=>v+1)}}><RefreshCw/>Refresh</button>:
       <button onClick={()=>{setNote('');setEdit({kind:tab})}}><Plus/>Add {tab}</button>}</div>
      {leads&&<><form className="deskFilters" onSubmit={e=>{e.preventDefault();setPage(0);setQ(new FormData(e.currentTarget).get('query'));setNote('')}}>

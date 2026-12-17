@@ -60,7 +60,7 @@ async function savePhoto(db,photo){
 
 async function saveListing(db,data,action){
   const kind=field(data,'kind',10,true);
-  if(!['project','property'].includes(kind))throw new Invalid('Invalid listing type.');
+  if(kind!=='project')throw new Invalid('Invalid listing type.');
   let key=field(data,'key',100);
   const collection=db.collection('listings');
   const current=key && (await collection.findOne({_id:kind+':'+key})||initial.find(i=>i.kind===kind&&i.key===key));
@@ -88,7 +88,7 @@ async function saveListing(db,data,action){
     if(!key)key=(title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||kind)+'-'+token().slice(0,10);
     const item={kind,key,title,category,visible,updated,location:field(data,'location',120,true),
       description:field(data,'description',1600,true),features:field(data,'features',800).split('\n').map(s=>s.trim()).filter(Boolean),
-      price:field(data,'price',60),area:field(data,'area',60),image:current?.image};
+      image:current?.image};
     const photo=data.get('photo');
     if(photo?.size)item.image=await savePhoto(db,photo);
     if(kind==='project'){
